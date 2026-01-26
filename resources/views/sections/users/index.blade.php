@@ -74,12 +74,18 @@
             <div class="card" style="margin-top: 20px">
                 <div class="card-header">Active Users</div>
                 <div class="card-body">
+                    @if (session('status'))
+                        <div class="alert alert-success" role="alert">
+                            {{ session('status') }}
+                        </div>
+                    @endif
                     <table class="table">
                         <thead>
                             <th>#</th>
                             <th>Name</th>
                             <th>Email</th>
                             <th>Priv.</th>
+                            <th>Actions</th>
                         </thead>
                         <tbody>
                             @foreach ($users as $user)
@@ -87,7 +93,14 @@
                                     <td>{{ $user->id}}</td>
                                     <td>{{ $user->name}}</td>
                                     <td>{{ $user->email}}</td>
-                                    <td>{{ $user->privilege_id}}</td>
+                                    <td>{{ config('user.privilege')[$user->privilege_id] }}</td>
+                                    <td>
+                                        <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                        <form method="POST" action="{{ route('user.delete', $user->id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
