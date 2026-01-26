@@ -40,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::get('lists', [TaskListController::class, 'index'])->name('lists');
     Route::post('list', [TaskListController::class, 'create']);
     Route::get('list/{id}', [TaskListController::class, 'show']);
+    Route::post('list/{id}/delete', [TaskListController::class, 'destroy'])->name('list.delete');
     Route::get('users', [UsersController::class, 'index'])->name('users');
     Route::post('user', [UsersController::class, 'create']);
     Route::get('user/{id}/edit', [UsersController::class, 'edit'])->name('user.edit');
