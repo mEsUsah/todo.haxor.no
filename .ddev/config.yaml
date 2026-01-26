@@ -273,4 +273,8 @@ nodejs_version: "18"
 # See https://ddev.readthedocs.io/en/stable/users/extend/custom-commands/ for more
 # information on the commands that can be extended and the tasks you can define
 # for them. Example:
-#hooks:
+hooks:
+  post-start:
+    - exec: "mysql -uroot -proot -hdb -e \"CREATE DATABASE IF NOT EXISTS db_test;\""
+    - exec: "mysql -uroot -proot -hdb -e \"GRANT ALL PRIVILEGES ON db_test.* TO 'db'@'%'; FLUSH PRIVILEGES;\""
+
