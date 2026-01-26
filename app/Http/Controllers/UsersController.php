@@ -70,4 +70,14 @@ class UsersController extends Controller
 
         return redirect('/users')->with('status', 'User updated successfully!');
     }
+
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+        Gate::authorize('delete', $user);
+
+        $user->delete();
+
+        return redirect('/users')->with('status', 'User deleted successfully!');
+    }
 }

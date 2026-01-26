@@ -96,6 +96,10 @@
                                     <td>{{ config('user.privilege')[$user->privilege_id] }}</td>
                                     <td>
                                         <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                        <form method="POST" action="{{ route('user.delete', $user->id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach

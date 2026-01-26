@@ -44,4 +44,5 @@ Route::middleware('auth')->group(function () {
     Route::post('user', [UsersController::class, 'create']);
     Route::get('user/{id}/edit', [UsersController::class, 'edit'])->name('user.edit');
     Route::post('user/{id}', [UsersController::class, 'update'])->name('user.update');
+    Route::post('user/{id}/delete', [UsersController::class, 'destroy'])->name('user.delete');
 });

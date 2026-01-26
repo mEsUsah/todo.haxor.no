@@ -338,4 +338,51 @@ class UserManagementTest extends TestCase
 
         $response->assertStatus(403);
     }
+
+    /**
+     * Test that admin can delete a user.
+     */
+    public function test_admin_can_delete_user(): void
+    {
+        $admin = User::factory()->create(['privilege_id' => 2]);
+        $user = User::factory()->create(['privilege_id' => 0]);
+
+        $response = $this->actingAs($admin)->post("/user/{$user->id}/delete");
+
+        $response->assertRedirect('/users');
+        $response->assertSessionHas('status', 'User deleted successfully!');
+
+        $this->assertDatabaseMissing('users', [
+            'id' => $user->id,
+        ]);
+    }
+
+    /**
+     * Test that non-admin cannot delete users.
+     */
+    public function test_non_admin_cannot_delete_users(): void
+    {
+        $normalUser = User::factory()->create(['privilege_id' => 0]);
+        $targetUser = User::factory()->create(['privilege_id' => 0]);
+
+        $response = $this->actingAs($normalUser)->post("/user/{$targetUser->id}/delete");
+
+        $response->assertStatus(403);
+
+        $this->assertDatabaseHas('users', [
+            'id' => $targetUser->id,
+        ]);
+    }
+
+    /**
+     * Test that 404 is returned when deleting non-existent user.
+     */
+    public function test_404_when_deleting_non_existent_user(): void
+    {
+        $admin = User::factory()->create(['privilege_id' => 2]);
+
+        $response = $this->actingAs($admin)->post('/user/99999/delete');
+
+        $response->assertStatus(404);
+    }
 }
