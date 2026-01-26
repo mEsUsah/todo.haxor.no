@@ -877,7 +877,7 @@ Auth::routes(['register' => false]);  // Registration disabled
 
 **User Creation:** Admin-only via GUI or CLI command:
 ```bash
-php artisan haxor:create-admin
+ddev php artisan haxor:create-admin
 ```
 
 **Middleware Protection:**
@@ -1171,8 +1171,10 @@ protected $signature = 'haxor:create-admin';
 
 **Usage:**
 ```bash
-vendor/bin/pint          # Fix all files
-vendor/bin/pint --dirty  # Fix only changed files
+ddev exec vendor/bin/pint          # Fix all files
+ddev exec vendor/bin/pint --dirty  # Fix only changed files
+# Or shorter:
+vendor/bin/pint          # Works from host if composer bin is in PATH
 ```
 
 **Configuration:** Uses Laravel preset (PSR-12 based)
@@ -1223,7 +1225,7 @@ methods: {
 
 ### Initial Setup
 
-**Option 1: DDev (Recommended)**
+**Option 1: DDev (Recommended - Primary Development Environment)**
 ```bash
 ddev start
 ddev composer install
@@ -1233,7 +1235,9 @@ ddev php artisan key:generate
 ddev php artisan haxor:create-admin
 ```
 
-**Option 2: Standard**
+**IMPORTANT:** This project uses DDev as its primary development environment. All PHP and Artisan commands should be prefixed with `ddev` to run in the correct container context.
+
+**Option 2: Standard (Not Recommended)**
 ```bash
 composer install
 npm install
@@ -1317,7 +1321,7 @@ php artisan cache:clear
 
 **1. Create Admin User:**
 ```bash
-php artisan haxor:create-admin
+ddev php artisan haxor:create-admin
 ```
 Interactive prompts for:
 - Username
@@ -1327,24 +1331,24 @@ Interactive prompts for:
 
 **2. List All Users:**
 ```bash
-php artisan haxor:list-users
+ddev php artisan haxor:list-users
 ```
 
 ### Cache Management
 
 **Clear All Caches:**
 ```bash
-php artisan cache:clear
-php artisan config:clear
-php artisan view:clear
-php artisan route:clear
+ddev php artisan cache:clear
+ddev php artisan config:clear
+ddev php artisan view:clear
+ddev php artisan route:clear
 ```
 
 **Optimize for Production:**
 ```bash
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+ddev php artisan config:cache
+ddev php artisan route:cache
+ddev php artisan view:cache
 ```
 
 ---
@@ -1363,19 +1367,21 @@ php artisan view:cache
 
 ### Running Tests
 
+**IMPORTANT:** Always run tests in the DDev context.
+
 **All Tests:**
 ```bash
-php artisan test --compact
+ddev php artisan test --compact
 ```
 
 **Specific File:**
 ```bash
-php artisan test --compact tests/Feature/ExampleTest.php
+ddev php artisan test tests/Feature/UserManagementTest.php --compact
 ```
 
 **Filter by Name:**
 ```bash
-php artisan test --compact --filter=testName
+ddev php artisan test --filter=testName --compact
 ```
 
 **Configuration:**
@@ -1828,30 +1834,33 @@ Show who's currently viewing each list.
 
 ### Artisan Commands
 
+**IMPORTANT:** Always prefix commands with `ddev` when working in this project.
+
 ```bash
 # Custom Commands
-php artisan haxor:create-admin      # Create admin user
-php artisan haxor:list-users        # List all users
+ddev php artisan haxor:create-admin      # Create admin user
+ddev php artisan haxor:list-users        # List all users
 
 # Standard Commands
-php artisan migrate                 # Run migrations
-php artisan migrate:fresh --seed    # Fresh migrations with seeds
-php artisan tinker                  # Interactive shell
-php artisan test                    # Run tests
-php artisan serve                   # Development server
-php artisan queue:work              # Process queue jobs
+ddev php artisan migrate                 # Run migrations
+ddev php artisan migrate:fresh --seed    # Fresh migrations with seeds
+ddev php artisan tinker                  # Interactive shell
+ddev php artisan test                    # Run tests
+ddev php artisan test --compact          # Run tests with compact output
+ddev php artisan serve                   # Development server (not needed in DDev)
+ddev php artisan queue:work              # Process queue jobs
 
 # Cache Management
-php artisan cache:clear
-php artisan config:clear
-php artisan view:clear
-php artisan route:clear
+ddev php artisan cache:clear
+ddev php artisan config:clear
+ddev php artisan view:clear
+ddev php artisan route:clear
 
 # Optimization
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-php artisan optimize
+ddev php artisan config:cache
+ddev php artisan route:cache
+ddev php artisan view:cache
+ddev php artisan optimize
 ```
 
 ### XHR API Endpoints
@@ -1951,8 +1960,8 @@ database.default                # Default database connection
 npm run build
 
 # Option 2: Clear Laravel caches
-php artisan view:clear
-php artisan cache:clear
+ddev php artisan view:clear
+ddev php artisan cache:clear
 
 # Option 3: Hard refresh browser
 Ctrl + Shift + R (Windows/Linux)
@@ -1983,15 +1992,18 @@ Echo.connector.pusher.connection.bind('state_change', function(states) {
 
 **Solutions:**
 ```bash
-# Check database service
-sudo systemctl status mysql
+# Check DDev status
+ddev status
 
-# Test connection
-mysql -u todohaxor -p todohaxor
+# Restart DDev if needed
+ddev restart
+
+# Test connection from inside container
+ddev mysql
 
 # Verify .env settings
-php artisan config:clear
-php artisan config:cache
+ddev php artisan config:clear
+ddev php artisan config:cache
 ```
 
 ### Authentication Not Working
@@ -2016,13 +2028,13 @@ dd(auth()->check(), auth()->user());
 **Solutions:**
 ```bash
 # Fresh migrations (WARNING: destroys data)
-php artisan migrate:fresh
+ddev php artisan migrate:fresh
 
 # Rollback specific migration
-php artisan migrate:rollback --step=1
+ddev php artisan migrate:rollback --step=1
 
 # Check migration status
-php artisan migrate:status
+ddev php artisan migrate:status
 ```
 
 ---
