@@ -7,19 +7,19 @@ pipeline {
                 git branch: 'prod', url: 'https://github.com/mEsUsah/todo.haxor.no.git'
                 
                 // Install PHP dependencies
-                sh '/usr/bin/php8.2 /usr/bin/composer install'
+                sh '/usr/bin/php8.4 /usr/bin/composer install'
                 
                 // Create .env file
                 sh 'cp .env.ci .env'
                 
                 // Generate app key
-                sh "/usr/bin/php8.2 artisan key:generate"
-                sh "/usr/bin/php8.2 artisan migrate"
+                sh "/usr/bin/php8.4 artisan key:generate"
+                sh "/usr/bin/php8.4 artisan migrate"
             }
         }
         stage('Test PHP') {
             steps {
-                sh "/usr/bin/php8.2 vendor/bin/phpunit --configuration phpunit_ci.xml --log-junit report/junit.xml"
+                sh "/usr/bin/php8.4 vendor/bin/phpunit --configuration phpunit_ci.xml --log-junit report/junit.xml"
                 junit 'report/*.xml'
             }
         }
