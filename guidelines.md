@@ -1506,10 +1506,6 @@ public function test_task_belongs_to_list()
 
 ### CI/CD Pipeline
 
-**Jenkins Integration:**
-- `Jenkinsfile` - Pipeline configuration
-- `deploy.sh` - Deployment script
-
 **Typical Pipeline Stages:**
 1. Checkout code
 2. Install dependencies (`composer install --no-dev`)
