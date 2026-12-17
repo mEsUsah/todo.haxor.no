@@ -1,7 +1,7 @@
 # Todo Haxor - Codebase Guidelines
 
-**Last Updated:** January 26, 2026  
-**Laravel Version:** 11.48.0  
+**Last Updated:** December 17, 2026  
+**Laravel Version:** 13.48.0  
 **PHP Version:** 8.4.1
 
 ---
@@ -29,15 +29,15 @@
 **Todo Haxor** is a real-time collaborative todo list application that enables multiple users to work together on shared task lists with instant synchronization via WebSockets.
 
 ### Core Technologies
-- **Backend:** Laravel 11.48.0 (PHP 8.4.1)
+- **Backend:** Laravel 13.48.0 (PHP 8.4.1)
 - **Frontend:** Vue.js 3.5.13 with Options API
 - **Real-Time:** Pusher/Laravel Echo 1.18.0
-- **Authentication:** Laravel Sanctum 4.2.4 + Laravel UI (Bootstrap-based auth scaffolding)
+- **Authentication:** Laravel Sanctum 4.5.0 + Laravel UI (Bootstrap-based auth scaffolding)
 - **Styling:** Bootstrap 5 + Custom Sass
 - **Build Tools:** Laravel Mix (legacy) + Vite
-- **Testing:** PHPUnit 10.5.61
-- **Code Quality:** Laravel Pint 1.27.0
-- **Development:** DDev + Laravel Sail 1.52.0
+- **Testing:** PHPUnit 12.5.50
+- **Code Quality:** Laravel Pint 1.33.0
+- **Development:** DDev + Laravel Sail 1.72.0
 
 ### Application Features
 - Real-time task creation, completion, and deletion
@@ -53,7 +53,7 @@
 ## Architecture & Structure
 
 ### Laravel Version Context
-This application **upgraded from Laravel 10 to Laravel 11** without migrating to the new streamlined file structure. This is the **recommended approach** by Laravel maintainers.
+This application **upgraded from Laravel 10 to Laravel 11, and later to Laravel 13** without migrating to the new streamlined file structure. The legacy structure remains fully supported in Laravel 13.
 
 **Key Implications:**
 - Middleware lives in `app/Http/Middleware/`
@@ -712,7 +712,7 @@ public function up(): void
 **Best Practices in This Codebase:**
 1. Separate migration per schema change
 2. Always include `down()` method
-3. Use explicit type hints (Laravel 11 style)
+3. Use explicit type hints (modern Laravel style)
 4. Descriptive migration names with dates
 
 ### Improvement Opportunities
@@ -983,7 +983,7 @@ $user->privilege_id;  // Integer value
 config('user.privilege')[$user->privilege_id];  // String label
 ```
 
-**Improvement:** Create an Enum (Laravel 11):
+**Improvement:** Create an Enum (PHP 8.1+ backed enum):
 ```php
 // app/Enums/UserPrivilege.php
 enum UserPrivilege: int
@@ -1122,7 +1122,7 @@ Route::resource('tasks', TaskController::class)->only([
 
 **Type Hints:**
 ```php
-// Use explicit return types (Laravel 11 migration pattern)
+// Use explicit return types (modern Laravel migration pattern)
 public function up(): void
 {
     // ...
@@ -1167,7 +1167,7 @@ protected $signature = 'haxor:create-admin';
 
 ### Laravel Pint
 
-**Code Formatter:** Laravel Pint 1.27.0
+**Code Formatter:** Laravel Pint 1.33.0
 
 **Usage:**
 ```bash
@@ -1357,7 +1357,7 @@ ddev php artisan view:cache
 
 ### Current State
 
-**Test Framework:** PHPUnit 10.5.61
+**Test Framework:** PHPUnit 12.5.50
 
 **Test Files:**
 - `tests/Feature/ExampleTest.php` - Example feature test
@@ -1386,7 +1386,6 @@ ddev php artisan test --filter=testName --compact
 
 **Configuration:**
 - `phpunit.xml` - Local testing
-- `phpunit_ci.xml` - CI/CD pipeline
 
 ### Recommended Test Coverage
 
@@ -2060,9 +2059,9 @@ ddev php artisan migrate:status
 ## Additional Resources
 
 ### Laravel Documentation
-- [Laravel 11 Upgrade Guide](https://laravel.com/docs/11.x/upgrade)
-- [Broadcasting Documentation](https://laravel.com/docs/11.x/broadcasting)
-- [Authorization Documentation](https://laravel.com/docs/11.x/authorization)
+- [Laravel 13 Upgrade Guide](https://laravel.com/docs/13.x/upgrade)
+- [Broadcasting Documentation](https://laravel.com/docs/13.x/broadcasting)
+- [Authorization Documentation](https://laravel.com/docs/13.x/authorization)
 
 ### Vue.js Documentation
 - [Vue 3 Guide](https://vuejs.org/guide/introduction.html)
@@ -2070,7 +2069,7 @@ ddev php artisan migrate:status
 - [Event Handling](https://vuejs.org/guide/essentials/event-handling.html)
 
 ### Related Technologies
-- [Laravel Echo Documentation](https://laravel.com/docs/11.x/broadcasting#client-side-installation)
+- [Laravel Echo Documentation](https://laravel.com/docs/13.x/broadcasting#client-side-installation)
 - [Pusher Documentation](https://pusher.com/docs)
 - [Bootstrap 5 Documentation](https://getbootstrap.com/docs/5.1)
 
