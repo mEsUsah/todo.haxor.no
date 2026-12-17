@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>🚧 Todo - Welcome!</title>
     <!-- Styles -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    @vite('resources/sass/app.scss')
 </head>
 <body class="landingpage__body">
     <img src="/images/landing.jpg" alt="lava" class="landingpage__background">
