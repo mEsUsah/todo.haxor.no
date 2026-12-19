@@ -638,7 +638,9 @@ p{
 
 ### Schema Overview
 
-**Database Engine:** MySQL (MariaDB compatible)
+**Database Engine:** PostgreSQL 18 (production and DDEV). The tables below are sketched in
+MySQL syntax from when the app ran on MySQL; Laravel's migrations make the PostgreSQL equivalents
+(`bigserial` keys, `boolean` for `complete`).
 
 #### Users Table
 ```sql
@@ -1249,27 +1251,17 @@ php artisan haxor:create-admin
 
 ### Database Configuration
 
-**MySQL/MariaDB Setup:**
+**PostgreSQL Setup** (`sudo -u postgres psql`; DDEV needs none):
 ```sql
--- Create database
-CREATE DATABASE todohaxor;
-
--- Local user
-CREATE USER todohaxor@localhost IDENTIFIED BY 'todohaxor';
-GRANT ALL PRIVILEGES ON todohaxor.* TO todohaxor@localhost;
-
--- WSL/Remote user
-CREATE USER todohaxor@'%' IDENTIFIED BY 'todohaxor';
-GRANT ALL PRIVILEGES ON todohaxor.* TO todohaxor@'%';
-
-FLUSH PRIVILEGES;
+CREATE ROLE todohaxor LOGIN PASSWORD 'todohaxor';
+CREATE DATABASE todohaxor OWNER todohaxor;
 ```
 
 **.env Configuration:**
 ```env
-DB_CONNECTION=mysql
+DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
-DB_PORT=3306
+DB_PORT=5432
 DB_DATABASE=todohaxor
 DB_USERNAME=todohaxor
 DB_PASSWORD=todohaxor
@@ -1567,7 +1559,7 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://todo.haxor.no
 
-DB_CONNECTION=mysql
+DB_CONNECTION=pgsql
 DB_HOST=db-host
 DB_DATABASE=production_db
 DB_USERNAME=production_user
@@ -1672,7 +1664,8 @@ response.data.forEach(element => {
 });
 ```
 
-**Why:** MySQL returns booleans as strings ("0"/"1").
+**Why:** `complete` came back as `0`/`1` from MySQL and comes back as `true`/`false` from
+PostgreSQL; the loose `==` comparisons turn either into a boolean.
 
 ---
 
@@ -1994,7 +1987,7 @@ ddev status
 ddev restart
 
 # Test connection from inside container
-ddev mysql
+ddev psql
 
 # Verify .env settings
 ddev php artisan config:clear

@@ -12,21 +12,14 @@ Install dependencies
 composer install
 npm install
 ```
-## MySQL / MariaDB setup
+## PostgreSQL setup
+The app runs on PostgreSQL (18 in production; DDEV runs the same, see below). Without DDEV,
+create a user and a database it owns (`sudo -u postgres psql`):
 ```sql
--- Crate DB
-CREATE DATABASE todohaxor;
-
--- Local database user
-CREATE USER todohaxor@localhost IDENTIFIED BY 'todohaxor';
-GRANT ALL PRIVILEGES ON todohaxor.* TO todohaxor@localhost;
-FLUSH PRIVILEGES;
-
--- WSL database user
-CREATE USER todohaxor@'%' IDENTIFIED BY 'todohaxor';
-GRANT ALL PRIVILEGES ON todohaxor.* TO todohaxor@'%';
-FLUSH PRIVILEGES;
+CREATE ROLE todohaxor LOGIN PASSWORD 'todohaxor';
+CREATE DATABASE todohaxor OWNER todohaxor;
 ```
+and set `DB_CONNECTION="pgsql"` and the other `DB_*` values in `.env` (see `.env.example`).
 
 ## DDev setup
 To start the the DDev instance, simply run:

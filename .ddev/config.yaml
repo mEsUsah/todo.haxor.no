@@ -7,12 +7,11 @@ xdebug_enabled: false
 additional_hostnames: []
 additional_fqdns: []
 database:
-    type: mysql
-    version: "8.0"
+    type: postgres
+    version: "18"
 hooks:
     post-start:
-        - exec: mysql -uroot -proot -hdb -e "CREATE DATABASE IF NOT EXISTS db_test;"
-        - exec: mysql -uroot -proot -hdb -e "GRANT ALL PRIVILEGES ON db_test.* TO 'db'@'%'; FLUSH PRIVILEGES;"
+        - exec: PGPASSWORD=db psql -h db -U db -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = 'db_test'" | grep -q 1 || PGPASSWORD=db psql -h db -U db -d postgres -c "CREATE DATABASE db_test"
 use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
